@@ -438,6 +438,25 @@ a { color: inherit; text-decoration: none; }
 .steps p { font-size: 0.92rem; color: rgba(237,242,247,.68); }
 
 /* ============================================================
+   REAL CLASSROOMS / PHOTO BAND
+   ============================================================ */
+.reallife { background: var(--bg-2); border-top: 1px solid var(--line); padding: 112px 0; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.photo-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.photo-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.photo-card img { display: block; width: 100%; height: 260px; object-fit: cover; }
+.photo-card figcaption { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+.photo-card figcaption strong { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; color: var(--ink); }
+.photo-card figcaption span { font-size: 0.86rem; color: var(--muted); }
+
+/* ============================================================
    SECTOR DETAIL CARDS (SEO content)
    ============================================================ */
 .sectors-detail { padding: 112px 0; }
@@ -640,6 +659,8 @@ details[open] .plus::after { transform: scaleY(0); }
   .steps { grid-template-columns: 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }
   .sector-grid { grid-template-columns: repeat(2, 1fr); }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card img { height: auto; max-height: 320px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
