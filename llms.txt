@@ -2,6 +2,8 @@
 
 Alovera is the agentic AI admin for education businesses worldwide. Built in Penang, Malaysia by AITG Sdn Bhd, Alovera handles finance and admin for learning centers, tuition centers, piano and music schools, taekwondo and martial arts centers, kindergartens, language schools, sports academies and nursing homes — invoicing, AI payment reminders and starter CRM, all through a simple chat interface. Pricing: RM19/month in Malaysia, USD for international customers.
 
+Specialties: AI admin for education, AI admin for learning centers, AI for tuition centers, AI invoicing for schools, automated payment reminders for tuition centers, AI student billing software, school fee collection software, student CRM for education, agentic AI for education, education business admin software.
+
 ## Pages
 
 - [Home](https://alovera.ai/): AI admin for education — invoicing, AI payment reminders, starter CRM, chat-first.
