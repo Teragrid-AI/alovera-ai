@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/styles.css?v=3"/>
+<link rel="stylesheet" href="css/styles.css?v=5"/>
 
 <!-- Structured data -->
 <script type="application/ld+json">
@@ -142,7 +142,7 @@
     {
       "@type": "Question",
       "name": "What does Alovera cost?",
-      "acceptedAnswer": {"@type": "Answer", "text": "One simple plan at RM19/month (about USD $4.64) covers invoicing, AI payment reminders and starter CRM. More modules — CRM Plus, LMS, scheduling, WhatsApp, e-invoicing — arrive as add-ons over time."}
+      "acceptedAnswer": {"@type": "Answer", "text": "One simple plan at RM19/month (about USD $4.64) covers invoicing, AI payment reminders and starter CRM. New modules arrive as add-ons over time — no forced upgrades."}
     },
     {
       "@type": "Question",
@@ -152,12 +152,12 @@
     {
       "@type": "Question",
       "name": "What currencies can I invoice in?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Alovera invoices in MYR and USD today, with more currencies on the roadmap. Choose per invoice — your AI admin handles the conversion and keeps the books straight."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Alovera invoices in MYR and USD today, with more currencies coming. Choose per invoice — your AI admin handles the conversion and keeps the books straight."}
     },
     {
       "@type": "Question",
       "name": "Can Alovera send invoices and reminders over WhatsApp?",
-      "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp Business integration is next on our roadmap. Today invoices go out by email with automated payment reminders scheduled on your terms."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Not yet — today Alovera sends invoices by email with automated payment reminders scheduled on your terms. New channels arrive over time."}
     },
     {
       "@type": "Question",
@@ -178,6 +178,7 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#product">Product</a>
+      <a href="#compare">Compare</a>
       <a href="#who">Who it's for</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -187,6 +188,7 @@
   </div>
   <div class="nav-mobile" id="navMobile" hidden>
     <a href="#product">Product</a>
+    <a href="#compare">Compare</a>
     <a href="#who">Who it's for</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
@@ -202,45 +204,35 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot"></span>Agentic AI admin for education</p>
       <h1>Your learning center deserves an <em>AI admin</em>.</h1>
-      <p class="lead">Alovera is the AI admin for education businesses — it sends invoices, chases late payments and keeps your records in order through a simple chat. Built for learning centers, tuition, music, martial arts and care homes worldwide.</p>
+      <p class="lead">Alovera sends invoices, chases late payments and keeps your records in order — through a simple chat. Built for learning centers, tuition, music, martial arts and care homes worldwide.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#contact">Book a demo</a>
-        <a class="btn btn-ghost btn-lg" href="#product">See how it works</a>
+        <a class="btn btn-ghost btn-lg" href="#compare">See how it compares</a>
       </div>
-      <p class="hero-note">From RM19/month · MYR or USD · No dashboards to learn</p>
+      <div class="hero-facts">
+        <div class="hero-fact"><b>RM19<span class="mono">/mo</span></b><span>From, MYR or USD</span></div>
+        <div class="hero-fact"><b>3 modules</b><span>Live today</span></div>
+        <div class="hero-fact"><b>8+ sectors</b><span>Education &amp; care</span></div>
+        <div class="hero-fact"><b>0 training</b><span>Just chat</span></div>
+      </div>
     </div>
 
-    <div class="hero-visual" aria-label="Alovera chat demo">
-      <div class="phone">
-        <div class="phone-head">
-          <span class="avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12c10 8 16 16 16 26 0 10-7 16-16 16s-16-6-16-16c0-10 6-18 16-26z" fill="#FBF9F5"/><path d="M32 18v34" stroke="#1B6B45" stroke-width="3" stroke-linecap="round"/></svg></span>
-          <div class="phone-head-text">
+    <div class="hero-visual" aria-label="Alovera live chat demo">
+      <div class="demo">
+        <div class="demo-head">
+          <span class="demo-avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12c10 8 16 16 16 26 0 10-7 16-16 16s-16-6-16-16c0-10 6-18 16-26z" fill="#EDF2F7"/><path d="M32 18v34" stroke="#0D3468" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <div class="demo-head-text">
             <strong>Alovera</strong>
-            <span class="status"><i class="status-dot"></i>AI admin · online</span>
+            <span class="demo-status"><i class="status-dot"></i>AI admin · online</span>
           </div>
+          <span class="demo-secure"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Encrypted</span>
         </div>
-        <div class="phone-body">
-          <div class="msg msg-in">
-            <p>Hi! June tuition for Mrs Lee's daughter — 8 lessons × RM120. Please invoice her.</p>
-            <span class="msg-time">4:02 PM</span>
-          </div>
-          <div class="msg msg-out">
-            <p><span class="msg-check" aria-hidden="true">✓</span> Invoice <b>AV-1042</b> for RM960 sent to mrs.lee@email.com — due 20 Jun.</p>
-            <p class="msg-sub">I'll nudge her politely on 18 Jun if it's unpaid.</p>
-            <span class="msg-time">4:02 PM</span>
-          </div>
-          <div class="invoice-chip">
-            <div class="invoice-chip-top">
-              <span class="mono">AV-1042</span>
-              <span class="chip chip-paid">Sent</span>
-            </div>
-            <div class="invoice-chip-row"><span>Tuition · June</span><b>RM960</b></div>
-            <div class="invoice-chip-row dim"><span>Due</span><span>20 Jun</span></div>
-          </div>
-        </div>
-        <div class="phone-foot">
-          <span class="typing"><i></i><i></i><i></i></span>
-          <span class="foot-hint">Message your admin…</span>
+        <div class="demo-body" id="demoBody" aria-live="polite"></div>
+        <div class="demo-chips" id="demoChips">
+          <button class="demo-chip" data-action="invoice">Send invoice</button>
+          <button class="demo-chip" data-action="chase">Chase late payers</button>
+          <button class="demo-chip" data-action="student">New student</button>
+          <button class="demo-chip" data-action="report">June report</button>
         </div>
       </div>
     </div>
@@ -311,7 +303,7 @@
     <div class="section-head">
       <p class="eyebrow">What Alovera does today</p>
       <h2>Finance &amp; admin, handled <em>end-to-end</em>.</h2>
-      <p class="section-sub">One focused set of skills first — because this is where your hours and money leak. More modules ship as add-ons over time.</p>
+      <p class="section-sub">One focused set of skills first — because this is where your hours and money leak. New modules ship as add-ons over time.</p>
     </div>
 
     <div class="feature-grid">
@@ -335,6 +327,55 @@
         <h3>Chat-first, not dashboard-first</h3>
         <p>No training, no menus to learn. Message your admin like you'd message your staff — it understands and just gets it done.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON TABLE ============ -->
+<section class="compare" id="compare">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">The difference</p>
+      <h2>Spreadsheets &amp; WhatsApp <em>vs.</em> an AI admin.</h2>
+      <p class="section-sub">You already have the tools — that's the problem. Here's what changes when the admin does the work.</p>
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Daily admin</th>
+            <th>Spreadsheets &amp; WhatsApp</th>
+            <th class="alovera">Alovera AI admin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="task">Invoicing</td>
+            <td><span class="bad">Re-typed by hand, every month</span></td>
+            <td class="alovera-col"><span class="good">Say it once — it repeats itself</span></td>
+          </tr>
+          <tr>
+            <td class="task">Chasing late payments</td>
+            <td><span class="bad">Awkward texts, forgotten follow-ups</span></td>
+            <td class="alovera-col"><span class="good">Polite auto-reminders that escalate</span></td>
+          </tr>
+          <tr>
+            <td class="task">Student &amp; parent records</td>
+            <td><span class="bad">Files only one person can read</span></td>
+            <td class="alovera-col"><span class="good">Remembered from your conversations</span></td>
+          </tr>
+          <tr>
+            <td class="task">Payment status</td>
+            <td><span class="bad">"Let me check the file"</span></td>
+            <td class="alovera-col"><span class="good">Live, always current</span></td>
+          </tr>
+          <tr>
+            <td class="task">Your evenings</td>
+            <td><span class="bad">Lost to admin</span></td>
+            <td class="alovera-col"><span class="good">Back to teaching</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -363,27 +404,6 @@
         <p>Your evenings go back to lesson plans and students, not spreadsheets and payment chasing.</p>
       </li>
     </ol>
-  </div>
-</section>
-
-<!-- ============ ROADMAP ============ -->
-<section class="roadmap" id="roadmap">
-  <div class="container">
-    <div class="roadmap-grid">
-      <div class="roadmap-copy">
-        <p class="eyebrow">Roadmap</p>
-        <h2>Finance &amp; admin first.<br/>Then we keep <em>going</em>.</h2>
-        <p class="section-sub">Alovera ships in modules. Finance and admin is where we start — the rest arrive as add-ons, one at a time.</p>
-      </div>
-      <ul class="roadmap-list">
-        <li class="roadmap-item now"><span class="mono">Live now</span><h3>Invoicing · AI reminders · Starter CRM</h3></li>
-        <li class="roadmap-item"><span class="mono">Next</span><h3>Full CRM &amp; parent portal</h3></li>
-        <li class="roadmap-item"><span class="mono">Next</span><h3>Class scheduling &amp; attendance</h3></li>
-        <li class="roadmap-item"><span class="mono">Next</span><h3>WhatsApp Business integration</h3></li>
-        <li class="roadmap-item"><span class="mono">Next</span><h3>LMS &amp; progress reports</h3></li>
-        <li class="roadmap-item"><span class="mono">Next</span><h3>E-invoicing &amp; tax ready</h3></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -430,7 +450,7 @@
     <div class="section-head">
       <p class="eyebrow">Pricing</p>
       <h2>Simple. One plan. <em>No surprises.</em></h2>
-      <p class="section-sub">RM19/month in Malaysia — convert to USD for worldwide. More modules arrive as add-ons later.</p>
+      <p class="section-sub">RM19/month in Malaysia — convert to USD for worldwide. New modules arrive as add-ons later.</p>
     </div>
 
     <div class="pricing-grid">
@@ -457,14 +477,10 @@
 
       <div class="plan plan-addons">
         <h3>Add-ons <span class="chip chip-soon">Coming soon</span></h3>
-        <p class="plan-desc">Plug in modules as your business grows. No forced upgrades.</p>
+        <p class="plan-desc">Plug in new modules as your business grows. No forced upgrades.</p>
         <table class="addon-table">
           <tbody>
-            <tr><td>CRM Plus &amp; parent portal</td><td class="mono dim">Soon</td></tr>
-            <tr><td>Class scheduling &amp; attendance</td><td class="mono dim">Soon</td></tr>
-            <tr><td>WhatsApp Business</td><td class="mono dim">Soon</td></tr>
-            <tr><td>LMS &amp; progress reports</td><td class="mono dim">Soon</td></tr>
-            <tr><td>E-invoicing &amp; tax</td><td class="mono dim">Soon</td></tr>
+            <tr><td>More modules on the way</td><td class="mono dim">Soon</td></tr>
           </tbody>
         </table>
         <p class="plan-note">Multi-center &amp; franchise pricing available on request.</p>
@@ -503,7 +519,7 @@
       </details>
       <details>
         <summary>What does Alovera cost?<span class="plus" aria-hidden="true"></span></summary>
-        <p>One simple plan at RM19/month (about USD $4.64) covers invoicing, AI payment reminders and starter CRM. More modules — CRM Plus, LMS, scheduling, WhatsApp, e-invoicing — arrive as add-ons over time.</p>
+        <p>One simple plan at RM19/month (about USD $4.64) covers invoicing, AI payment reminders and starter CRM. New modules arrive as add-ons over time — no forced upgrades.</p>
       </details>
       <details>
         <summary>Can I pay in MYR or USD?<span class="plus" aria-hidden="true"></span></summary>
@@ -511,11 +527,11 @@
       </details>
       <details>
         <summary>What currencies can I invoice in?<span class="plus" aria-hidden="true"></span></summary>
-        <p>Alovera invoices in MYR and USD today, with more currencies on the roadmap. Choose per invoice — your AI admin handles the conversion and keeps the books straight.</p>
+        <p>Alovera invoices in MYR and USD today, with more currencies coming. Choose per invoice — your AI admin handles the conversion and keeps the books straight.</p>
       </details>
       <details>
         <summary>Can Alovera send invoices and reminders over WhatsApp?<span class="plus" aria-hidden="true"></span></summary>
-        <p>WhatsApp Business integration is next on our roadmap. Today invoices go out by email with automated payment reminders scheduled on your terms.</p>
+        <p>Not yet — today Alovera sends invoices by email with automated payment reminders scheduled on your terms. New channels arrive over time.</p>
       </details>
       <details>
         <summary>Is Alovera only for Malaysia?<span class="plus" aria-hidden="true"></span></summary>
@@ -581,8 +597,8 @@
     <div class="footer-col">
       <h4>Product</h4>
       <a href="#product">What it does</a>
+      <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
-      <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="footer-col">
@@ -607,6 +623,6 @@
   </div>
 </footer>
 
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

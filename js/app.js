@@ -1,4 +1,4 @@
-/* Alovera — alovera.ai interactions */
+/* Alovera — alovera.ai interactions (v5) */
 (function () {
   "use strict";
 
@@ -19,6 +19,14 @@
     });
   }
 
+  /* ---- Sticky nav scrolled state ---- */
+  var nav = document.getElementById("nav");
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ---- FAQ: only one item open at a time ---- */
   var faqList = document.getElementById("faqList");
   if (faqList) {
@@ -33,10 +41,107 @@
     });
   }
 
-  /* ---- Currency toggle (MYR / USD) with live FX + fallback ---- */
+  /* ============================================================
+     Live chat demo — scripted loop + clickable quick actions
+     ============================================================ */
+  var body = document.getElementById("demoBody");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function now() {
+    var d = new Date();
+    var h = d.getHours() % 12 || 12;
+    var m = ("0" + d.getMinutes()).slice(-2);
+    return h + ":" + m + (d.getHours() < 12 ? " AM" : " PM");
+  }
+  function msgEl(cls, inner) {
+    var el = document.createElement("div");
+    el.className = cls;
+    el.innerHTML = inner;
+    var t = document.createElement("span");
+    t.className = "msg-time";
+    t.textContent = now();
+    el.appendChild(t);
+    return el;
+  }
+  function addMsg(cls, inner) {
+    body.appendChild(msgEl(cls, inner));
+    body.scrollTop = body.scrollHeight;
+  }
+  function addTyping(cb) {
+    var el = document.createElement("div");
+    el.className = "typing";
+    el.innerHTML = "<i></i><i></i><i></i>";
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    setTimeout(function () { el.remove(); cb(); }, reduced ? 250 : 1100);
+  }
+  function resetDemo() {
+    if (!body) return;
+    body.innerHTML = "";
+    addMsg("msg msg-in", "<p>Hi! June tuition for Mrs Lee's daughter — 8 lessons × RM120. Please invoice her.</p>");
+    addTyping(function () {
+      addMsg("msg msg-out", "<p><span class=\"msg-check\" aria-hidden=\"true\">✓</span> Invoice <b>AV-1042</b> for RM960 sent to mrs.lee@email.com — due 20 Jun.</p><p class=\"msg-sub\">I'll remind her politely on 18 Jun if it's unpaid.</p>");
+      scheduleNext(3000);
+    });
+  }
+  var actions = {
+    invoice: {
+      user: "Send an invoice to Mrs Lee for June tuition — 8 lessons × RM120.",
+      ai: "✓ Invoice <b>AV-1042</b> (RM960) sent to mrs.lee@email.com — due 20 Jun. Reminder set for 18 Jun."
+    },
+    chase: {
+      user: "Chase the late payers for May.",
+      ai: "Reminders sent to 3 late payers. 2 have already paid — RM1,740 collected so far."
+    },
+    student: {
+      user: "Add a new student: Aiman, Taekwondo Mon &amp; Wed, 6-month plan.",
+      ai: "✓ Aiman added to the roster — billing set for 1st of the month, RM240/mo."
+    },
+    report: {
+      user: "What's the June report look like?",
+      ai: "June: RM9,600 invoiced · RM8,120 collected · 3 outstanding. Full breakdown in your inbox."
+    }
+  };
+  var order = ["invoice", "chase", "student", "report"];
+  var idx = 0;
+  var timer = null;
+
+  function scheduleNext(delay) {
+    timer = setTimeout(function () {
+      var key = order[idx % order.length];
+      idx++;
+      addMsg("msg msg-in", "<p>" + actions[key].user + "</p>");
+      addTyping(function () {
+        addMsg("msg msg-out", "<p>" + actions[key].ai + "</p>");
+        scheduleNext(4200);
+      });
+    }, delay);
+  }
+
+  if (body) {
+    resetDemo();
+    var chips = document.getElementById("demoChips");
+    if (chips) {
+      chips.querySelectorAll(".demo-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (timer) clearTimeout(timer);
+          var key = chip.getAttribute("data-action");
+          addMsg("msg msg-in", "<p>" + actions[key].user + "</p>");
+          addTyping(function () {
+            addMsg("msg msg-out", "<p>" + actions[key].ai + "</p>");
+            scheduleNext(4200);
+          });
+        });
+      });
+    }
+  }
+
+  /* ============================================================
+     Currency toggle (MYR / USD) with live FX + fallback
+     ============================================================ */
   var PRICE_MYR = 19;
-  var FALLBACK_USD_RATE = 0.2443; // 1 MYR in USD (static fallback if FX API unreachable)
-  var usdRate = null; // live rate once fetched
+  var FALLBACK_USD_RATE = 0.2443;
+  var usdRate = null;
   var sym = document.getElementById("curSym");
   var amt = document.getElementById("curAmt");
   var note = document.getElementById("curNote");
@@ -60,7 +165,6 @@
 
   function loadFx() {
     if (usdRate !== null) return;
-    // try open.er-api.com first, fall back to frankfurter, then static
     fetch("https://open.er-api.com/v6/latest/MYR")
       .then(function (r) { if (!r.ok) throw new Error("er-api"); return r.json(); })
       .then(function (d) {
@@ -89,7 +193,7 @@
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         render();
-        loadFx(); // fetch live rate lazily (and re-render once loaded)
+        loadFx();
       });
     });
   }
@@ -99,7 +203,7 @@
   if (form) {
     form.addEventListener("submit", function (ev) {
       var fnote = document.getElementById("formNote");
-      if (!fnote || !window.fetch) return; // no JS support -> native POST
+      if (!fnote || !window.fetch) return;
       ev.preventDefault();
       var btn = form.querySelector("button[type=submit]");
       var data = new FormData(form);
