@@ -109,29 +109,6 @@ h1, h2, h3, h4 {
   transition: color .15s ease;
 }
 .nav-links a:hover { color: var(--ink); }
-.nav-burger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  padding: 8px;
-}
-.nav-burger span {
-  width: 22px; height: 2px;
-  background: var(--ink-soft);
-  border-radius: 2px;
-}
-.nav-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px 24px 24px;
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-}
-.nav-mobile a { font-size: 15px; font-weight: 500; color: var(--ink-soft); }
 
 /* ---------- Sections ---------- */
 section { padding: 88px 0; }
@@ -502,8 +479,11 @@ section { padding: 88px 0; }
 @media (max-width: 720px) {
   section { padding: 64px 0; }
   .section-head h2 { font-size: 32px; }
-  .nav-links, .nav-cta { display: none; }
-  .nav-burger { display: flex; }
+  .nav-inner { gap: 12px; }
+  .nav-links { gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 13px; white-space: nowrap; }
+  .nav-cta { padding: 8px 14px; font-size: 13px; }
   .compare-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; gap: 32px; }
   .mock-body { grid-template-columns: 1fr; }
