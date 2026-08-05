@@ -54,7 +54,7 @@
       var v = (PRICE_MYR * rate).toFixed(2);
       sym.textContent = "USD";
       amt.textContent = "$" + v;
-      note.textContent = usdRate ? "≈ converted · live FX rate (ECB)" : "≈ converted · fixed rate " + (1 / FALLBACK_USD_RATE).toFixed(2);
+      note.textContent = usdRate ? "≈ converted · live FX rate" : "≈ converted · fixed rate " + (1 / FALLBACK_USD_RATE).toFixed(2);
     }
   }
 
