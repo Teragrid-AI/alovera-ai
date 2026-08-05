@@ -597,10 +597,14 @@ details[open] .plus::after { transform: scaleY(0); }
   left: 0;
   width: 200%;
   height: 100%;
-  animation: wave-drift 22s linear infinite;
+  will-change: transform;
+  animation: wave-drift 24s linear infinite;
 }
-.wave-1 { animation-duration: 26s; }
-.wave-2 { animation-duration: 18s; animation-direction: reverse; }
+.wave-1 { animation-duration: 32s; }
+.wave-2 { animation-duration: 24s; animation-direction: reverse; }
+.wave-3 { animation-duration: 18s; }
+.wave-4 { animation-duration: 28s; animation-direction: reverse; }
+.wave-solid { animation: none; }
 @keyframes wave-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
 .contact-copy .section-sub { margin-top: 16px; }
