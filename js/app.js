@@ -9,11 +9,13 @@
     burger.addEventListener("click", function () {
       var open = mobile.hidden;
       mobile.hidden = !open;
+      mobile.classList.toggle("open", open);
       burger.setAttribute("aria-expanded", String(open));
     });
     mobile.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
         mobile.hidden = true;
+        mobile.classList.remove("open");
         burger.setAttribute("aria-expanded", "false");
       });
     });
