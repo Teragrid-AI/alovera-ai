@@ -643,7 +643,22 @@
 <script src="js/app.js?v=7"></script>
 <!-- AIBot widget (Alovera assistant) -->
 <style>
-  button[aria-label="Open chat"] { background: #0D3468 !important; box-shadow: 0 4px 20px rgba(13,52,104,.4) !important; }
+  button[aria-label="Open chat"] {
+    background: #0D3468 !important;
+    box-shadow: 0 4px 20px rgba(13,52,104,.4) !important;
+    font-size: 0 !important;                    /* hide default 🤖 emoji */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  button[aria-label="Open chat"]::after {
+    content: "a";
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1;
+    color: #fff;
+  }
 </style>
 <script src="https://aibot.com.my/widget.js" data-key="alovera" defer></script>
 </body>
