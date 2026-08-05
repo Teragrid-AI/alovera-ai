@@ -1,0 +1,40 @@
+# Alovera (alovera.ai)
+
+Alovera is the agentic AI admin for education businesses worldwide. Built in Penang, Malaysia by AITG Sdn Bhd, Alovera handles finance and admin for learning centers, tuition centers, piano and music schools, taekwondo and martial arts centers, kindergartens, language schools, sports academies and nursing homes — invoicing, AI payment reminders and starter CRM, all through a simple chat interface. Pricing: RM19/month in Malaysia, USD for international customers.
+
+## Pages
+
+- [Home](https://alovera.ai/): AI admin for education — invoicing, AI payment reminders, starter CRM, chat-first.
+- [Pricing](https://alovera.ai/#pricing): RM19/month (MYR or USD), add-on modules coming.
+- [FAQ](https://alovera.ai/#faq): Common questions about Alovera, pricing, currencies and roadmap.
+
+## Contact
+
+- Email: agentic@aiteragrid.com
+- Operator: AITG Sdn Bhd, 1-12-23 Suntech@Penang Cybercity, Lintang Mayang Pasir 3, 11900 Bayan Baru, Penang, Malaysia (Company No. 202601016521 / 1678618-W)
+
+## Related Sites
+
+Teragrid / AITG ecosystem (agentic AI brands by AITG Sdn Bhd):
+
+- https://aiteragrid.com — AITG Sdn Bhd corporate
+- https://teragrid.com.my — Teragrid AI agent platform
+- https://aitg.com.my — Teragrid Malaysia corporate
+- https://aiblog.com.my — AIBlog Malaysia (AI news & intelligence)
+- https://aihub.com.my — AIHub Malaysia (news & community)
+- https://aibot.com.my — AIBot (AI chatbot platform for business)
+- https://ai-agent.com.my — AI·AGENT (enterprise AI agents)
+- https://aiagents.com.my — AIAgents (multi-agent fleet orchestration)
+- https://aigentic.com.my — Aigentic (developer AI agent framework)
+- https://agenticlab.com.my — Agentic Lab (production-grade agent R&D)
+- https://aiworker.com.my — AI Worker (AI agents for tech teams)
+- https://digitalworker.com.my — Digital Worker (AI workers for SMEs)
+- https://digitalstaff.com.my — Digital Staff (enterprise AI digital employees)
+- https://swarms.com.my — Swarms (multi-agent swarm orchestration)
+- https://autonoma.com.my — Autonoma (self-driving AI agents)
+- https://alwayson.com.my — AlwaysOn (24/7 AI agents for critical ops)
+- https://aiautomation.com.my — AI Automation (enterprise AI automation)
+- https://autonomic.com.my — Autonomic (reflex AI agents)
+
+Language: English
+Last updated: 2026-08-05
