@@ -93,13 +93,12 @@ h1, h2, h3, h4 {
   height: 64px;
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 30px; height: 30px; border-radius: 8px; }
 .brand-name {
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -0.02em;
-  color: var(--ink-soft);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: #0A3166;
 }
 .nav-links { display: flex; gap: 28px; }
 .nav-links a {
