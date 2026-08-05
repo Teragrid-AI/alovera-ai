@@ -438,63 +438,6 @@ a { color: inherit; text-decoration: none; }
 .steps p { font-size: 0.92rem; color: rgba(237,242,247,.68); }
 
 /* ============================================================
-   REAL CLASSROOMS / BENTO COMPOSITION
-   ============================================================ */
-.reallife { background: var(--bg-2); border-top: 1px solid var(--line); padding: 104px 0; }
-.bento {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 190px;
-  gap: 20px;
-  max-width: 1040px;
-  margin: 0 auto;
-}
-.bento-cell {
-  margin: 0;
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--bg-sand);
-}
-.bento-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .5s cubic-bezier(.2,.6,.2,1);
-}
-.bento-photo:hover img { transform: scale(1.035); }
-.bento-wide { grid-column: span 2; grid-row: span 2; }
-.bento-tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 26px 28px;
-}
-.bento-tile-label { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.bento-tile strong { font-family: var(--font-display); font-size: 1.28rem; font-weight: 600; line-height: 1.15; }
-.bento-tile-sub { font-size: 0.84rem; margin-top: 4px; }
-.bento-navy { background: var(--bg-deep); color: #EDF2F7; }
-.bento-navy .bento-tile-label { color: #9FC0E8; }
-.bento-navy .bento-tile-sub { color: rgba(237,242,247,.6); }
-.bento-sand { background: var(--bg-sand); color: var(--ink); }
-.bento-sand .bento-tile-label { color: var(--accent); }
-.bento-sand .bento-tile-sub { color: var(--muted); }
-@media (max-width: 960px) {
-  .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
-  .bento-wide { grid-column: span 2; grid-row: span 2; }
-}
-@media (max-width: 720px) {
-  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
-  .bento-cell { grid-column: span 1; grid-row: span 1; }
-  .bento-photo { aspect-ratio: 8 / 5; }
-  .bento-tile { padding: 34px 28px; }
-}
-
-/* ============================================================
    SECTOR DETAIL CARDS (SEO content)
    ============================================================ */
 .sectors-detail { padding: 112px 0; }
