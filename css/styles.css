@@ -662,6 +662,9 @@ details[open] .plus::after { transform: scaleY(0); }
   border-top: 1px solid rgba(255,255,255,.08);
   padding-top: 30px;
 }
+.footer-legal { display: inline-flex; align-items: center; gap: 10px; }
+.footer-legal a { color: rgba(237,242,247,.55); }
+.footer-legal a:hover { color: #9FC0E8; }
 
 /* ============================================================
    RESPONSIVE

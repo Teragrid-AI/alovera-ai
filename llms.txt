@@ -7,6 +7,8 @@ Alovera is the agentic AI admin for education businesses worldwide. Built in Pen
 - [Home](https://alovera.ai/): AI admin for education — invoicing, AI payment reminders, starter CRM, chat-first.
 - [Pricing](https://alovera.ai/#pricing): RM19/month (MYR or USD), add-on modules coming.
 - [FAQ](https://alovera.ai/#faq): Common questions about Alovera, pricing, currencies and roadmap.
+- [Privacy Policy](https://alovera.ai/privacy): How AITG Sdn Bhd handles personal data (PDPA 2010).
+- [Terms of Service](https://alovera.ai/terms): Terms governing use of the website and service.
 
 ## Contact
 

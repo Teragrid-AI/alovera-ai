@@ -1,5 +1,5 @@
 FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/
+COPY index.html privacy.html terms.html /usr/share/nginx/html/
 COPY og.png /usr/share/nginx/html/
 COPY favicon.ico icon.png icon-112.png apple-touch-icon.png /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
