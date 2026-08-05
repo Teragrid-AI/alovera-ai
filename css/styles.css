@@ -570,7 +570,8 @@ details[open] .plus::after { transform: scaleY(0); }
 /* ============================================================
    CONTACT
    ============================================================ */
-.contact { padding: 112px 0 132px; }
+.contact { padding: 112px 0 0; position: relative; overflow: hidden; }
+.contact .container-narrow { position: relative; z-index: 1; padding-bottom: 200px; }
 .contact-card {
   background: var(--bg-2);
   border: 1px solid var(--line);
@@ -581,6 +582,27 @@ details[open] .plus::after { transform: scaleY(0); }
   gap: 64px;
   box-shadow: var(--shadow);
 }
+.waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 170px;
+  pointer-events: none;
+  z-index: 0;
+}
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation: wave-drift 22s linear infinite;
+}
+.wave-1 { animation-duration: 26s; }
+.wave-2 { animation-duration: 18s; animation-direction: reverse; }
+@keyframes wave-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
 .contact-copy .section-sub { margin-top: 16px; }
 .contact-form { display: flex; flex-direction: column; gap: 6px; }
 .contact-form label { font-size: 0.78rem; font-weight: 600; margin-top: 14px; letter-spacing: .02em; }
@@ -651,7 +673,9 @@ details[open] .plus::after { transform: scaleY(0); }
   .pain-list { grid-template-columns: 1fr; }
   .feature-grid { grid-template-columns: 1fr; }
   .sector-grid { grid-template-columns: 1fr; }
-  .contact { padding: 84px 0 100px; }
+  .contact { padding: 84px 0 0; }
+  .contact .container-narrow { padding-bottom: 150px; }
   .contact-card { padding: 38px 26px; gap: 36px; }
+  .waves { height: 120px; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
 }
