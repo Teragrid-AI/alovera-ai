@@ -160,6 +160,39 @@ a { color: inherit; text-decoration: none; }
 .nav-mobile a.btn { border-bottom: 0; margin-top: 10px; }
 .nav-mobile.open { display: flex; }
 
+/* Language selector */
+.lang-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.lang-wrap svg { flex-shrink: 0; }
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+  padding: 0 16px 0 0;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 4L8 1' fill='none' stroke='%2364748B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+.lang-select:hover { color: var(--accent-deep); }
+.lang-wrap-mobile { margin: 12px 0 2px; align-self: flex-start; }
+
 /* ============================================================
    HERO — editorial split + live chat demo
    ============================================================ */
@@ -691,4 +724,27 @@ details[open] .plus::after { transform: scaleY(0); }
   .contact-card { padding: 38px 26px; gap: 36px; }
   .waves { height: 160px; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+
+/* ============================================================
+   ANSWERS — AEO depth section (2026-08-22)
+   ============================================================ */
+.answers { background: var(--bg-sand); padding: 112px 0; }
+.answers .eyebrow { color: var(--accent); }
+.aoa {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 34px 36px;
+  margin-bottom: 26px;
+}
+.aoa h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 12px; color: var(--ink); }
+.aoa p { font-size: 1.02rem; color: var(--ink-2); line-height: 1.65; }
+.answers .sector-card a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.answers .sector-card a:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .answers { padding: 84px 0; }
+  .aoa { padding: 26px 22px; }
 }

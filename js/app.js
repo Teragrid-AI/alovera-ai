@@ -2,6 +2,10 @@
 (function () {
   "use strict";
 
+  /* ---- i18n helper (dictionary lives in js/i18n.js, loaded before app.js) ---- */
+  var I18N = window.AloveraI18n || { t: function (k) { return k; }, onChange: function () {} };
+  function T(key) { return I18N.t(key); }
+
   /* ---- Mobile nav ---- */
   var burger = document.getElementById("navBurger");
   var mobile = document.getElementById("navMobile");
@@ -80,29 +84,20 @@
   function resetDemo() {
     if (!body) return;
     body.innerHTML = "";
-    addMsg("msg msg-in", "<p>Hi! June tuition for Mrs Lee's daughter — 8 lessons × RM120. Please invoice her.</p>");
+    addMsg("msg msg-in", "<p>" + T("demo.msg0") + "</p>");
     addTyping(function () {
-      addMsg("msg msg-out", "<p><span class=\"msg-check\" aria-hidden=\"true\">✓</span> Invoice <b>AV-1042</b> for RM960 sent to mrs.lee@email.com — due 20 Jun.</p><p class=\"msg-sub\">I'll remind her politely on 18 Jun if it's unpaid.</p>");
+      addMsg("msg msg-out", "<p><span class=\"msg-check\" aria-hidden=\"true\">✓</span> " + T("demo.msg1") + "</p><p class=\"msg-sub\">" + T("demo.msg1sub") + "</p>");
       scheduleNext(3000);
     });
   }
+  function demoText(key, which) {
+    return T("demo.actions." + key + "." + which);
+  }
   var actions = {
-    invoice: {
-      user: "Send an invoice to Mrs Lee for June tuition — 8 lessons × RM120.",
-      ai: "✓ Invoice <b>AV-1042</b> (RM960) sent to mrs.lee@email.com — due 20 Jun. Reminder set for 18 Jun."
-    },
-    chase: {
-      user: "Chase the late payers for May.",
-      ai: "Reminders sent to 3 late payers. 2 have already paid — RM1,740 collected so far."
-    },
-    student: {
-      user: "Add a new student: Aiman, Taekwondo Mon &amp; Wed, 6-month plan.",
-      ai: "✓ Aiman added to the roster — billing set for 1st of the month, RM240/mo."
-    },
-    report: {
-      user: "What's the June report look like?",
-      ai: "June: RM9,600 invoiced · RM8,120 collected · 3 outstanding. Full breakdown in your inbox."
-    }
+    invoice: { user: function () { return demoText("invoice", "user"); }, ai: function () { return demoText("invoice", "ai"); } },
+    chase: { user: function () { return demoText("chase", "user"); }, ai: function () { return demoText("chase", "ai"); } },
+    student: { user: function () { return demoText("student", "user"); }, ai: function () { return demoText("student", "ai"); } },
+    report: { user: function () { return demoText("report", "user"); }, ai: function () { return demoText("report", "ai"); } }
   };
   var order = ["invoice", "chase", "student", "report"];
   var idx = 0;
@@ -112,9 +107,9 @@
     timer = setTimeout(function () {
       var key = order[idx % order.length];
       idx++;
-      addMsg("msg msg-in", "<p>" + actions[key].user + "</p>");
+      addMsg("msg msg-in", "<p>" + actions[key].user() + "</p>");
       addTyping(function () {
-        addMsg("msg msg-out", "<p>" + actions[key].ai + "</p>");
+        addMsg("msg msg-out", "<p>" + actions[key].ai() + "</p>");
         scheduleNext(4200);
       });
     }, delay);
@@ -128,9 +123,9 @@
         chip.addEventListener("click", function () {
           if (timer) clearTimeout(timer);
           var key = chip.getAttribute("data-action");
-          addMsg("msg msg-in", "<p>" + actions[key].user + "</p>");
+          addMsg("msg msg-in", "<p>" + actions[key].user() + "</p>");
           addTyping(function () {
-            addMsg("msg msg-out", "<p>" + actions[key].ai + "</p>");
+            addMsg("msg msg-out", "<p>" + actions[key].ai() + "</p>");
             scheduleNext(4200);
           });
         });
@@ -155,13 +150,13 @@
     if (cur === "MYR") {
       sym.textContent = "RM";
       amt.textContent = String(PRICE_MYR);
-      note.textContent = "Malaysia price · MYR";
+      note.textContent = T("cur.noteMYR");
     } else {
       var rate = usdRate || FALLBACK_USD_RATE;
       var v = (PRICE_MYR * rate).toFixed(2);
       sym.textContent = "USD";
       amt.textContent = "$" + v;
-      note.textContent = usdRate ? "≈ converted · live FX rate" : "≈ converted · fixed rate " + (1 / FALLBACK_USD_RATE).toFixed(2);
+      note.textContent = usdRate ? T("cur.noteUSDlive") : T("cur.noteUSDfixed") + " " + (1 / FALLBACK_USD_RATE).toFixed(2);
     }
   }
 
@@ -211,8 +206,8 @@
       var data = new FormData(form);
 
       btn.disabled = true;
-      btn.textContent = "Sending…";
-      fnote.textContent = "One moment…";
+      btn.textContent = T("form.sending");
+      fnote.textContent = T("form.onemoment");
 
       fetch("https://formsubmit.co/ajax/agentic@aiteragrid.com", {
         method: "POST",
@@ -225,7 +220,7 @@
             form.innerHTML = "";
             var done = document.createElement("div");
             done.className = "form-done";
-            done.innerHTML = "<h3>Thank you — we've got it.</h3><p class=\"section-sub\">We'll reply within one business day with a short demo tailored to your business.</p>";
+            done.innerHTML = "<h3>" + T("form.doneTitle") + "</h3><p class=\"section-sub\">" + T("form.doneText") + "</p>";
             form.appendChild(done);
           } else {
             throw new Error("FormSubmit rejected");
@@ -233,9 +228,19 @@
         })
         .catch(function () {
           btn.disabled = false;
-          btn.textContent = "Book my demo";
-          fnote.textContent = "Something went wrong — please email agentic@aiteragrid.com and we'll help directly.";
+          btn.textContent = T("form.submit");
+          fnote.textContent = T("form.error");
         });
     });
   }
+
+  /* ---- Re-render dynamic content when language changes ---- */
+  I18N.onChange(function () {
+    if (toggle) render();
+    if (body) {
+      if (timer) clearTimeout(timer);
+      idx = 0;
+      resetDemo();
+    }
+  });
 })();
