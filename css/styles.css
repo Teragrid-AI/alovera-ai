@@ -725,26 +725,3 @@ details[open] .plus::after { transform: scaleY(0); }
   .waves { height: 160px; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
 }
-
-
-/* ============================================================
-   ANSWERS — AEO depth section (2026-08-22)
-   ============================================================ */
-.answers { background: var(--bg-sand); padding: 112px 0; }
-.answers .eyebrow { color: var(--accent); }
-.aoa {
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-lg);
-  padding: 34px 36px;
-  margin-bottom: 26px;
-}
-.aoa h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 12px; color: var(--ink); }
-.aoa p { font-size: 1.02rem; color: var(--ink-2); line-height: 1.65; }
-.answers .sector-card a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.answers .sector-card a:hover { text-decoration: underline; }
-@media (max-width: 720px) {
-  .answers { padding: 84px 0; }
-  .aoa { padding: 26px 22px; }
-}
