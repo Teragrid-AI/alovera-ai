@@ -224,6 +224,7 @@
       "footer.contact": "Contact",
       "footer.what": "What it does",
       "footer.rights": "© 2026 AITG Sdn Bhd. All rights reserved.",
+      "footer.about": "About AITG Sdn Bhd",
       "footer.privacy": "Privacy Policy",
       "footer.terms": "Terms of Service"
     },
@@ -442,6 +443,7 @@
       "footer.contact": "Hubungi",
       "footer.what": "Apa yang ia lakukan",
       "footer.rights": "© 2026 AITG Sdn Bhd. Hak cipta terpelihara.",
+      "footer.about": "Tentang AITG Sdn Bhd",
       "footer.privacy": "Dasar Privasi",
       "footer.terms": "Terma Perkhidmatan"
     },
@@ -660,6 +662,7 @@
       "footer.contact": "联系我们",
       "footer.what": "功能介绍",
       "footer.rights": "© 2026 AITG Sdn Bhd. 保留所有权利。",
+      "footer.about": "关于 AITG Sdn Bhd",
       "footer.privacy": "隐私政策",
       "footer.terms": "服务条款"
     }

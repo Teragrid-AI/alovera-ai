@@ -587,6 +587,7 @@ a { color: inherit; text-decoration: none; }
   gap: 16px;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary .faq-q { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
 .plus { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
 .plus::before, .plus::after {
   content: "";
