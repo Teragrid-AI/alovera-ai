@@ -1,4 +1,6 @@
 FROM nginx:alpine
+# newest security patches of the base system
+RUN apk upgrade --no-cache
 COPY index.html privacy.html terms.html /usr/share/nginx/html/
 COPY og.png /usr/share/nginx/html/
 COPY favicon.ico icon.png icon-112.png apple-touch-icon.png /usr/share/nginx/html/
