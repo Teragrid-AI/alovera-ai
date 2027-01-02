@@ -223,7 +223,7 @@
       "footer.company": "Company",
       "footer.contact": "Contact",
       "footer.what": "What it does",
-      "footer.rights": "© 2026 AITG Sdn Bhd. All rights reserved.",
+      "footer.rights": `© ${new Date().getFullYear()} AITG Sdn Bhd. All rights reserved.`,
       "footer.about": "About AITG Sdn Bhd",
       "footer.privacy": "Privacy Policy",
       "footer.terms": "Terms of Service"
@@ -442,7 +442,7 @@
       "footer.company": "Syarikat",
       "footer.contact": "Hubungi",
       "footer.what": "Apa yang ia lakukan",
-      "footer.rights": "© 2026 AITG Sdn Bhd. Hak cipta terpelihara.",
+      "footer.rights": `© ${new Date().getFullYear()} AITG Sdn Bhd. Hak cipta terpelihara.`,
       "footer.about": "Tentang AITG Sdn Bhd",
       "footer.privacy": "Dasar Privasi",
       "footer.terms": "Terma Perkhidmatan"
@@ -661,7 +661,7 @@
       "footer.company": "公司",
       "footer.contact": "联系我们",
       "footer.what": "功能介绍",
-      "footer.rights": "© 2026 AITG Sdn Bhd. 保留所有权利。",
+      "footer.rights": `© ${new Date().getFullYear()} AITG Sdn Bhd. 保留所有权利。`,
       "footer.about": "关于 AITG Sdn Bhd",
       "footer.privacy": "隐私政策",
       "footer.terms": "服务条款"
